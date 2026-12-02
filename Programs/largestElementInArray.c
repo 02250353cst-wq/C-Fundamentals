@@ -1,0 +1,24 @@
+// largest_array.c
+
+int main() {
+    int n, i, largest;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int arr[n];  // VLA (C99)
+
+    printf("Enter %d elements:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    largest = arr[0];
+    for (i = 1; i < n; i++) {
+        if (arr[i] > largest)
+            largest = arr[i];
+    }
+
+    printf("Largest element = %d\n", largest);
+    return 0;
+}
